@@ -31,7 +31,7 @@ export function initLogoMotion(){
   const videos=Array.from(document.querySelectorAll(".logo-video"));
   if(!videos.length)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const compact=window.matchMedia("(max-width: 700px)");
+  const compact=window.matchMedia("(max-width: 1100px)");
   initCompactLogoMotion(compact,reduced);
   // WebKit versions that play VP9 but discard alpha retain the original PNG.
   const ua=navigator.userAgent||"";
@@ -48,6 +48,7 @@ export function initLogoMotion(){
     selected=preferred;
     for(const v of videos){
       if(v===preferred){
+        if(!v.getAttribute("src"))v.src=v.dataset.src;
         if(v.paused)v.play().catch(error=>{if(error?.name==="AbortError"||selected!==v)return;failed.add(v);v.closest(".logo-motion").classList.remove("motion-playing");sync();});
         else if(ready.has(v))v.closest(".logo-motion").classList.add("motion-playing");
       }else{

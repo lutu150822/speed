@@ -71,7 +71,9 @@ const filter=(r,k,v)=>r.q["[data-sm-"+k+"]"].children.find(x=>x.dataset.value===
 const search=(r,v)=>{const e=r.q["[data-sm-search]"];e.value=v;e.dispatchEvent(new Event("input"));};
 const set=(id,v)=>{ids[id].value=v;ids[id].dispatchEvent(new Event("input"));};
 assert.equal(ids["self-result"].textContent,"292.857");
-assert.equal(list(page).length,17);assert.equal(list(dialog).length,5);
+assert.equal(list(page).length,0);assert.equal(list(dialog).length,0);
+page.dispatchEvent(new Event("lutus:view-open"));assert.equal(list(page).length,17);
+ids["self-library-open"].click();assert.equal(list(dialog).length,5);ids["self-library-close"].click();
 assert.match(page.q["[data-sm-count]"].textContent,/13 thức thần · 17 hiệu ứng/);
 const portrait=list(page)[0].children[0];portrait.children[1].dispatchEvent(new Event("load"));assert.ok(portrait.children[0].hidden);
 portrait.children[1].dispatchEvent(new Event("error"));assert.equal(portrait.children[0].hidden,false);

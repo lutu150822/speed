@@ -62,8 +62,10 @@ function mountLibrary(root,onChoose){
   }
   bind(rarity,"rarity","rarity");bind(effect,"effect","effect");
   search.addEventListener("input",()=>{state.query=search.value;update();});
-  update();
-  return {search};
+  let rendered=false;
+  const ensureRendered=()=>{if(!rendered){rendered=true;update();}};
+  root.addEventListener("lutus:view-open",ensureRendered);
+  return {search,ensureRendered};
 }
 export function initMoveBarLibrary(){
   const dialog=$("move-library-dialog");
@@ -117,7 +119,7 @@ export function initMoveBarLibrary(){
   const popup=mountLibrary(dialog,choose);
   trigger.addEventListener("click",()=>{
     if($("support-dialog").open||dialog.open)return;
-    dialog.showModal();popup.search.focus({preventScroll:true});
+    popup.ensureRendered();dialog.showModal();popup.search.focus({preventScroll:true});
   });
   closeButton.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();closeDialog();});
   dialog.addEventListener("click",e=>{if(e.target===dialog)closeDialog();});

@@ -36,7 +36,7 @@ export function initPullPush() {
       $("pp-result").textContent="—";
       $("pp-formula").textContent="";
       $("pp-status").textContent=r.reason==="opener"?"Phe ta chưa chắc giành lượt đầu. Không thể giả định dùng kỹ năng trước địch.":"Nhập tốc độ dương và tỷ lệ từ 0 đến 100%.";
-      $("pp-status").classList.add("bad"); return;
+      $("pp-status").classList.add("result-uncertain"); return;
     }
     $("pp-result").textContent="> "+fmt(r.minimum);
     // Suggest next strictly greater speed on a 0.01 grid, accounting for FP error near exact hundredths.
@@ -52,11 +52,11 @@ export function initPullPush() {
       drawBar("Đồng đội",candidate,c.before,c.after);
       const cmp=compareTime(c.time,r.enemyTime);
       $("pp-status").textContent=cmp<0?"Đồng đội sẽ vượt lượt địch theo mô hình.":cmp>0?"Đồng đội chưa đủ tốc để vượt địch.":"Đồng thời điểm với địch — không bảo đảm vượt lượt.";
-      $("pp-status").classList.add(cmp<0?"good":"bad");
+      $("pp-status").classList.add(cmp<0?"good":cmp>0?"bad":"result-uncertain");
       $("pp-order").textContent="Thứ tự dự kiến: Mở lượt phe ta → "+(cmp<0?"Đồng đội → Địch":cmp>0?"Địch → Đồng đội":"Đồng đội / Địch (hòa ngưỡng)");
     } else {
       $("pp-status").textContent="Để mô phỏng đồng đội, nhập tốc dương và thấp hơn tốc mở lượt phe ta.";
-      $("pp-status").classList.add("bad");
+      $("pp-status").classList.add("result-uncertain");
     }
     drawBar("Địch nhanh nhất",enemy,r.enemyBefore,r.enemyAfter,true);
   }

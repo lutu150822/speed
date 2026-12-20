@@ -2,11 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#111216">
   <title>LUTUS | Onmyoji Speed Calculator</title>
   <link rel="icon" type="image/png" href="assets/logo/lutus-logo.png">
-  <link rel="stylesheet" href="css/main.css?v=3.8.0">
+  <link rel="stylesheet" href="css/main.css?v=3.9.3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/logo/pwa-192.png">
 </head>
 <body>
   <div class="page-ginkgo-frame" aria-hidden="true"><span class="frame-top"></span><span class="frame-bottom"></span></div>
@@ -14,7 +16,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="Trang chủ LUTUS">
-        <div class="brand-logo logo-motion" aria-hidden="true"><img class="logo-still" src="assets/logo/lutus-logo.png" alt="" width="58" height="58"><img class="logo-mobile" data-src="assets/logo/lutus-logo-mobile.webp" alt="" width="180" height="175" decoding="async"><video class="logo-video" src="assets/logo/lutus-logo-animated.webm" preload="none" muted loop playsinline disablepictureinpicture aria-hidden="true"></video></div>
+        <div class="brand-logo logo-motion" aria-hidden="true"><img class="logo-still" fetchpriority="high" decoding="async" src="assets/logo/lutus-logo.png" alt="" width="58" height="58"><img class="logo-mobile" data-src="assets/logo/lutus-logo-mobile.webp" alt="" width="180" height="175" decoding="async"><video class="logo-video" data-src="assets/logo/lutus-logo-animated.webm" preload="none" muted loop playsinline disablepictureinpicture aria-hidden="true"></video></div>
         <span><strong>LUTUS</strong><small>ID #1925018</small></span>
       </a>
       
@@ -372,10 +374,13 @@
             <span>Ủng hộ LUTUS</span>
           </button>
         </nav>
+        <div class="pwa-controls"><button class="social-link" type="button" id="pwa-install" hidden>Cài LUTUS</button><button class="social-link" type="button" id="pwa-update" hidden>Cập nhật phiên bản mới</button><span id="pwa-offline" role="status" hidden>Đang dùng ngoại tuyến</span></div><p class="pwa-help" id="pwa-help" hidden>Trên iPhone/iPad: Safari → Chia sẻ → Thêm vào MH chính. Trên Chrome/Edge: mở menu trình duyệt → Cài đặt ứng dụng hoặc Thêm vào màn hình chính (nếu có).</p>
         <p class="footer-disclaimer">LUTUS Onmyoji · Công cụ hoàn toàn miễn phí!</p>
       </footer>
     </main>
   </div>
+<nav class="mobile-nav" aria-label="Điều hướng điện thoại"><button type="button" class="mobile-tab" data-go="overview"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tổng quan</span></button><button type="button" class="mobile-tab" data-go="pullpush"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg><span>Kéo / Đẩy</span></button><button type="button" class="mobile-tab" data-mobile-group="tools" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0H4zm8-6 4-4"/><circle cx="12" cy="13" r="1"/></svg><span>Tính tốc</span></button><button type="button" class="mobile-tab" data-mobile-group="library" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span>Thư viện</span></button></nav>
+<dialog id="mobile-menu" class="mobile-menu ml-dialog" aria-labelledby="mobile-menu-title"><div class="mobile-menu-body"><header class="ml-dialog-header"><h2 id="mobile-menu-title">Tính tốc</h2><button type="button" id="mobile-menu-close" class="ml-close" aria-label="Đóng danh mục">×</button></header><div id="mobile-menu-items"></div></div></dialog>
   <dialog id="move-library-dialog" class="ml-dialog" aria-labelledby="move-library-title">
     <div class="ml-dialog-body">
       <header class="ml-dialog-header"><div><h2 id="move-library-title">Thư viện kéo/đẩy tốc</h2><p>Chọn thức thần để tự điền hiệu ứng.</p></div><button id="move-library-close" type="button" class="ml-close" aria-label="Đóng thư viện">×</button></header>

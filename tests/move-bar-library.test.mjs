@@ -58,7 +58,9 @@ initPullPush();ids["pp-character-art"].hidden=true;initMoveBarLibrary();assert.e
 const list=(root)=>root.q["[data-ml-results]"].children;
 const search=(root,value)=>{const input=root.q["[data-ml-search]"];input.value=value;input.dispatchEvent(new Event("input"));};
 const filter=(root,key,value)=>root.q["[data-ml-"+key+"]"].children.find(x=>x.dataset[key]===value).click();
-assert.equal(list(page).length,9);assert.equal(list(dialog).length,9);
+assert.equal(list(page).length,0);assert.equal(list(dialog).length,0);
+page.dispatchEvent(new Event("lutus:view-open"));assert.equal(list(page).length,9);
+ids["pp-library-open"].click();assert.equal(list(dialog).length,9);ids["move-library-close"].click();
 const avatar=list(page)[0].children[0],placeholder=avatar.children[0],portrait=avatar.children[1];
 assert.equal(portrait.src,moveBarLibrary[0].image);
 portrait.dispatchEvent(new Event("load"));assert.equal(placeholder.hidden,true);
@@ -85,3 +87,14 @@ ids["pp-library-open"].click();dialog.dispatchEvent(new Event("cancel"));assert.
 ids["pp-library-open"].click();dialog.dispatchEvent(new Event("click"));assert.equal(dialog.open,false);
 ids["support-dialog"].open=true;ids["pp-library-open"].click();assert.equal(dialog.open,false);
 console.log("Move Bar Library: data, filters, search, selected scope, manual edit, calculation integration, reset, modal and Donate guard passed");
+
+// Outcome icons follow actual comparisons, never a rounded display.
+modes[0].click();
+const speed=(id,value)=>{ids[id].value=String(value);ids[id].dispatchEvent(new Event("input"));};
+speed("pp-ally",280);speed("pp-enemy",250);speed("pp-percent",20);
+for(const [value,status] of [[240,"good"],[190,"bad"],[200,"result-uncertain"],["","result-uncertain"]]){
+  speed("pp-candidate",value);
+  assert.ok(ids["pp-status"].classList.contains(status),String(value)+" expected "+status);
+  for(const other of ["good","bad","result-uncertain"].filter(x=>x!==status))assert.ok(!ids["pp-status"].classList.contains(other));
+}
+console.log("Kéo/đẩy: pass/fail/tie/missing icon states passed");

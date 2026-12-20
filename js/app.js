@@ -11,6 +11,7 @@ import { initNavigation } from "./ui/navigation.js";
 import { restoreState, initEnhancements } from "./ui/enhancements.js";
 
 import { initLogoMotion } from "./ui/logo-motion.js";
+import { initPwa } from "./ui/pwa.js";
 
 const savedState = restoreState();
 initNavigation();
@@ -66,7 +67,7 @@ function refreshTeamPlanner() {
     label.textContent = member.name;
     const value = document.createElement("strong");
     const cmp = compareTime(afterEffect(member.speed, result.team[0].speed, result.pull).time, result.enemyTime);
-    value.className = cmp < 0 ? "" : "below";
+    value.className = cmp < 0 ? "result-pass" : cmp > 0 ? "below result-fail" : "result-uncertain";
     value.textContent = `${member.speed.toFixed(2)} · ${cmp < 0 ? "Vượt địch" : cmp === 0 ? "Bằng ngưỡng" : "Chưa vượt địch"}`;
     row.append(label, value);
     results.append(row);
@@ -118,3 +119,4 @@ refreshTeamPlanner();
 initEnhancements(savedState);
 initMoveBarLibrary();
 initLogoMotion();
+initPwa();

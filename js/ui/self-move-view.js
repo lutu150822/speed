@@ -57,7 +57,8 @@ function mount(root,choose,popup=false){
   }
   search.addEventListener("input",()=>{state.query=search.value;render();});
   function resetFilters(){search.value="";state.query="";state.rarity="all";state.trigger=popup?"enemy_turn_end":"all";sync(rarity,"rarity");sync(trigger,"trigger");render();}
-  resetFilters();
+  let rendered=false;
+  root.addEventListener("lutus:view-open",()=>{if(!rendered){rendered=true;resetFilters();}});
   return {search,resetFilters};
 }
 export function initSelfMove(){

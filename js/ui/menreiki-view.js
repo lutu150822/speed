@@ -14,6 +14,7 @@ export function initMenreiki() {
     if (!r.valid) {
       ["dien-threshold","dien-real-kohaku","dien-real-menreiki","dien-advantage","dien-enma-difference"].forEach(id=>set(id,"—"));
       ["dien-formula","dien-precision","dien-opener"].forEach(id=>set(id,""));
+      verdict.classList.add("result-uncertain");
       verdict.textContent="Nhập hai tốc độ dương hợp lệ.";
       chartKeys.forEach(key=>{set("dien-chart-"+key,key==="enma"?"284,000":"—");$("dien-bar-"+key).style.width="0%";});
       set("dien-scale-end","—");return;
@@ -26,9 +27,9 @@ export function initMenreiki() {
     set("dien-advantage",signed(x.advantage));
     set("dien-enma-difference",signed(x.enmaDifference));
     const passes=r.compareEnma>0 && r.kohakuOpens;
-    verdict.classList.add(passes?"dien-win":"dien-loss");
+    verdict.classList.add(passes?"dien-win":!r.kohakuOpens||r.compareEnma===0?"result-uncertain":"dien-loss");
     $("dien-bar-threshold").classList.add(passes?"dien-win":"dien-loss");
-    verdict.textContent=!r.kohakuOpens?"Chưa bảo đảm vượt Enma: Kohaku không đủ điều kiện mở lượt trước Enma và Diện (chưa mặt nạ).":r.compareEnma>0?"✓ Theo mô hình tính, Diện Linh Khí có thể vượt Enma 284 tốc.":r.compareEnma===0?"Bằng ngưỡng Enma 284 tốc — không bảo đảm vượt.":"Không vượt Enma 284 tốc theo mô hình tính.";
+    verdict.textContent=!r.kohakuOpens?"Chưa bảo đảm vượt Enma: Kohaku không đủ điều kiện mở lượt trước Enma và Diện (chưa mặt nạ).":r.compareEnma>0?"Theo mô hình tính, Diện Linh Khí có thể vượt Enma 284 tốc.":r.compareEnma===0?"Bằng ngưỡng Enma 284 tốc — không bảo đảm vượt.":"Không vượt Enma 284 tốc theo mô hình tính.";
     set("dien-precision","Hiển thị làm tròn 3 chữ số thập phân; so sánh sử dụng ngưỡng chưa làm tròn.");
     set("dien-opener",r.maxExceedsOpener?"Lưu ý: V(max) ≥ tốc Kohaku. Không suy diễn rằng Diện vượt được đối thủ hành động trước Kohaku.":"");
     const max=Math.max(...chartKeys.map(key=>r.values[key]));
