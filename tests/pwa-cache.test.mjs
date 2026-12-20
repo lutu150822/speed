@@ -13,20 +13,20 @@ const cache={addAll:async reqs=>{
   }
 },match:async req=>stored.get(typeof req==='string'?req:req.url)};
 const scope='https://test.example/tinhtocdo/';
-const ctx={URL,Request,Set,self:{registration:{scope},addEventListener:(n,f)=>handlers[n]=f,clients:{claim:async()=>{claimed=true}},skipWaiting:()=>{skip=true}},caches:{open:async()=>cache,keys:async()=>['lutus-speed:/tinhtocdo/:3.9.2','lutus-speed:/else/:1','lutus-speed:/tinhtocdo/:3.9.3'],delete:async k=>deleted.push(k)},fetch:()=>{throw Error('Unexpected network')}};
+const ctx={URL,Request,Set,self:{registration:{scope},addEventListener:(n,f)=>handlers[n]=f,clients:{claim:async()=>{claimed=true}},skipWaiting:()=>{skip=true}},caches:{open:async()=>cache,keys:async()=>['lutus-speed:/tinhtocdo/:3.9.3','lutus-speed:/else/:1','lutus-speed:/tinhtocdo/:3.9.4'],delete:async k=>deleted.push(k)},fetch:()=>{throw Error('Unexpected network')}};
 vm.runInNewContext(fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8'),ctx);
 let p;
 handlers.install({waitUntil:x=>p=x});await p;
 assert.equal(stored.size,68);assert.ok(batches.every(n=>n<=5));
 handlers.activate({waitUntil:x=>p=x});await p;
-assert.ok(claimed);assert.deepEqual(deleted,['lutus-speed:/tinhtocdo/:3.9.2']);
+assert.ok(claimed);assert.deepEqual(deleted,['lutus-speed:/tinhtocdo/:3.9.3']);
 handlers.fetch({request:{url:scope+'?utm_source=chatgpt.com',method:'GET',mode:'navigate'},respondWith:x=>p=x});
 assert.equal((await p).url,scope+'index.html');
-handlers.fetch({request:{url:scope+'css/main.css?v=3.9.3',method:'GET'},respondWith:x=>p=x});
-assert.equal((await p).url,scope+'css/main.css?v=3.9.3');
+handlers.fetch({request:{url:scope+'css/main.css?v=3.9.4',method:'GET'},respondWith:x=>p=x});
+assert.equal((await p).url,scope+'css/main.css?v=3.9.4');
 handlers.fetch({request:{url:scope+'assets/shikigami/UR/Yoto%20Hime.webp',method:'GET'},respondWith:x=>p=x});
 assert.equal((await p).url,scope+'assets/shikigami/UR/Yoto%20Hime.webp');
 handlers.fetch({request:{url:'https://test.example/other',method:'GET',mode:'navigate'},respondWith:()=>{throw Error('Captured outside scope')}});
 handlers.message({data:'SKIP_WAITING'});assert.ok(skip);
-fail=true;handlers.install({waitUntil:x=>p=x});await assert.rejects(p);assert.equal(deleted.at(-1),'lutus-speed:/tinhtocdo/:3.9.3');
+fail=true;handlers.install({waitUntil:x=>p=x});await assert.rejects(p);assert.equal(deleted.at(-1),'lutus-speed:/tinhtocdo/:3.9.4');
 console.log('PWA: 68 resources, bounded background requests, offline cache, scoped updates, failed installation cleanup passed');

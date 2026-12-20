@@ -1,11 +1,11 @@
-const VERSION="3.9.3";
+const VERSION="3.9.4";
 const scope=new URL(self.registration.scope);
 const prefix="lutus-speed:"+scope.pathname+":";
 const cacheName=prefix+VERSION;
 const core=[
   "index.html",
   "manifest.webmanifest",
-  "css/main.css?v=3.9.3",
+  "css/main.css?v=3.9.4",
   "assets/characters/enma.webp",
   "assets/characters/kohaku.webp",
   "assets/characters/kuzunoha.webp",

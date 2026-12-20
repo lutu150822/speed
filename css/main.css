@@ -953,3 +953,36 @@ body:has(.mobile-menu[open]){overflow:hidden}
 }
 .member-result strong.result-uncertain{color:#e6c987}
 .member-result strong::before{flex-shrink:0}
+
+
+/* V3.9.4 — Compact footer and a restrained upper-left ginkgo accent. */
+.page-footer{gap:10px;padding:18px 0 14px}
+.footer-social{gap:7px 9px}
+.footer-social-label{font-size:11px;margin-right:2px}
+.page-footer .social-link{min-height:34px;padding:6px 10px;gap:6px;font-size:12px;line-height:1.35}
+.page-footer .social-link svg{width:15px;height:15px;flex:0 0 15px}
+/* The desktop/tablet accent is part of the header/sidebar background.
+   On mobile, only the floating frame layer draws the same corner. */
+.page-ginkgo-frame .frame-top-left{display:none}
+@media(min-width:701px){
+ .sidebar::after{
+  content:"";position:absolute;left:0;top:0;width:min(158px,100%);aspect-ratio:1194/840;
+  background:url("../assets/theme/ginkgo-frame.webp") left top/100% 100% no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse at 0 0,#000 0%,#000 14%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 0 0,#000 0%,#000 14%,transparent 72%);
+  opacity:.30;pointer-events:none;z-index:-1;
+ }
+}
+@media(max-width:700px){
+ .page-footer{margin-top:22px;padding-top:16px}
+ .footer-social{gap:6px}
+ .footer-social-label{margin:0 0 2px}
+ .page-footer .social-link{min-height:38px;padding:6px 8px;gap:5px;font-size:11px}
+ .page-footer .social-link svg{width:14px;height:14px;flex-basis:14px}
+ .page-ginkgo-frame .frame-top-left{
+  display:block;left:0;top:0;width:clamp(85px,29vw,140px);opacity:.27;transform:none;
+  -webkit-mask-image:radial-gradient(ellipse at 0 0,#000 0%,#000 8%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 0 0,#000 0%,#000 8%,transparent 72%);
+ }
+ .sidebar::after{content:none;display:none}
+}
