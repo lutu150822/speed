@@ -19,7 +19,7 @@ export function restoreState() {
 const text = id => $(id)?.textContent.trim() || "";
 const line = (label,id) => {const v=text(id);return v && v!=="—" ? label+": "+v : "";};
 const resultSpecs = {
-  speed:{title:"Tính tốc độ",primary:"speed-result", rows:[["Tốc sau buff","speed-result"],["Công thức","speed-formula"]]},
+  "self-move":{title:"Tính tốc tự nhảy",primary:"self-result",rows:[["Ngưỡng","self-result"],["Khuyến nghị","self-advice"],["Công thức","self-formula"],["Kết luận","self-status"]]},
   pullpush:{title:"Kéo / Đẩy tốc",primary:"pp-result",rows:[["Ngưỡng tốc","pp-result"],["Khuyến nghị","pp-target"],["Công thức","pp-formula"],["Kết luận","pp-status"],["Cảnh báo","pp-warning"],["Thứ tự","pp-order"]]},
   team:{title:"Tính tốc đội hình",primary:"team-min-speed",rows:[["Ngưỡng tốc","team-min-speed"],["Tham chiếu","team-threshold-detail"],["Công thức","team-formula"],["Thứ tự","team-order-note"]]},
   nekogawa:{title:"Tính tốc Miêu Xuyên",primary:"neko-result",rows:[["Ngưỡng tốc","neko-result"],["Khoảng gợi ý","neko-recommended"],["Chi tiết","neko-max"],["Lưu ý","neko-status"]]},

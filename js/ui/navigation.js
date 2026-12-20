@@ -1,12 +1,13 @@
 const titles = {
   overview: "Tổng quan",
   pullpush: "Kéo / Đẩy tốc",
-  speed: "Tính tốc độ",
+  "self-move": "Tính tốc tự nhảy",
   team: "Tính tốc đội hình",
   nekogawa: "Tính tốc Miêu Xuyên",
   menreiki: "Tính Tốc Diện",
   kuzuha: "Tính Tốc Cát Diệp",
-  "move-library": "Thư viện kéo/đẩy tốc"
+  "move-library": "Thư viện kéo/đẩy tốc",
+  "self-library": "Thư viện tự nhảy tốc"
 };
 export function initNavigation() {
   const show = (name) => {

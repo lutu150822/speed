@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/threshold.test.mjs && node tests/team-order.test.mjs && node tests/nekogawa.test.mjs && node tests/menreiki.test.mjs && node tests/kuzuha.test.mjs && node tests/enhancements.test.mjs && node tests/move-bar-library.test.mjs && node tests/logo-motion.test.mjs"
+    "test": "node tests/threshold.test.mjs && node tests/team-order.test.mjs && node tests/nekogawa.test.mjs && node tests/menreiki.test.mjs && node tests/kuzuha.test.mjs && node tests/enhancements.test.mjs && node tests/move-bar-library.test.mjs && node tests/logo-motion.test.mjs && node tests/self-move.test.mjs"
   }
 }

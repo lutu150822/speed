@@ -1,5 +1,5 @@
 import { initMoveBarLibrary } from "./ui/move-bar-library-view.js";
-import { calculateDisplayedSpeed } from "./engines/speed-engine.js";
+import { initSelfMove } from "./ui/self-move-view.js";
 import { initPullPush } from "./ui/pull-push-view.js";
 import { updateTeamPlanner, buildTeamActionOrder } from "./engines/team-planner.js";
 import { afterEffect, compareTime } from "./engines/turn-threshold.js";
@@ -16,26 +16,7 @@ const savedState = restoreState();
 initNavigation();
 
 const $ = (id) => document.getElementById(id);
-const speedInputs = ["base-speed", "flat-speed", "speed-buff"];
-function updateSpeed() {
-  const result = calculateDisplayedSpeed({
-    base: $("base-speed").value === "" ? NaN : Number($("base-speed").value),
-    flat: Number($("flat-speed").value),
-    buffPercent: Number($("speed-buff").value)
-  });
-  $("speed-result").textContent = result.valid ? result.value : "—";
-  $("speed-formula").textContent = result.valid
-    ? result.explanation
-    : "Kiểm tra lại dữ liệu đầu vào.";
-}
-speedInputs.forEach(id => $(id).addEventListener("input", updateSpeed));
-$("reset-speed").addEventListener("click", () => {
-  [...speedInputs, "speed-note"].forEach(id => $(id).value = "");
-  updateSpeed();
-  $("base-speed").focus();
-});
-updateSpeed();
-
+initSelfMove();
 initPullPush();
 
 initNekogawa();

@@ -773,3 +773,47 @@ body:has(.ml-dialog[open]){overflow:hidden}
 
 /* V3.7.5 — slightly larger desktop logo; mobile unchanged. */
 @media(min-width:701px){.sidebar .brand-logo.logo-motion{width:76px;height:76px;flex:0 0 76px;filter:drop-shadow(0 0 10px #d9b66745)}}
+
+/* V3.8.0 — Self Move Bar, scoped to the new calculator and library. */
+#view-self-move [hidden]{display:none!important}
+#view-self-move .sm-mode{margin:0 0 20px}
+#view-self-move .sm-mode .pp-mode-btn{white-space:normal;min-height:44px}
+#self-percent[readonly]{color:var(--gold-light)}
+.sm-selected{grid-template-columns:60px minmax(0,1fr);align-items:center;gap:10px 13px}
+.sm-selected-info{min-width:0;display:grid;gap:5px}
+.sm-selected .sm-use{grid-column:2}
+.sm-warning{background:#412b27;color:#f2c7b5;border-left:3px solid #c9886a}
+.sm-valid{background:#203329;color:#a9ddb4;border-left:3px solid #72b990}
+#view-self-move .pp-status{line-height:1.65;padding:12px 14px;margin-top:14px}
+#self-advice{line-height:1.5}
+.sm-filters{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.sm-trigger-filter{grid-column:1/-1}
+.sm-avatar,.sm-avatar img{width:60px;height:60px;background:transparent}
+.sm-avatar img{object-fit:contain}
+.sm-avatar{border:1px solid var(--line-soft)}
+.ml-rarity-ur{color:#f4c1f5;background:#442d55}
+.sm-row{grid-template-columns:60px minmax(0,1fr) minmax(0,1.5fr) minmax(85px,.65fr);gap:9px 13px;padding:12px;min-height:90px}
+.sm-condition{font-size:12px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.sm-trigger{color:var(--gold-light);font-size:11px}
+.sm-inapplicable{font-size:11px;color:#d5b188;line-height:1.4}
+.sm-magnitude{flex-direction:column-reverse;align-items:stretch;text-align:right}
+.sm-magnitude .ml-track{width:100%;flex:none}
+.sm-range{background:linear-gradient(to right,currentColor 0 var(--sm-range-start),#89d3a066 var(--sm-range-start) 100%)}
+.sm-use{border:1px solid var(--gold-line);border-radius:var(--radius-1);background:var(--gold-tint);color:var(--gold-light);font:inherit;font-size:12px;padding:7px 10px;cursor:pointer;min-height:34px}
+.sm-use:hover{border-color:var(--gold)}
+.sm-row>.sm-use{grid-column:2/-1;justify-self:end}
+#view-overview .ml-overview-card,#view-overview .sm-overview-card{grid-column:auto;min-height:86px}
+.sm-dialog{width:min(960px,calc(100% - 28px))}
+@media(max-width:700px){
+ .sm-row{grid-template-columns:60px minmax(0,1fr) minmax(65px,auto);gap:8px;padding:10px}
+ .sm-row .ml-scope{grid-column:1/-1;grid-row:2}
+ .sm-row>.sm-use{grid-column:1/-1;justify-self:stretch;min-height:40px}
+ .sm-filters,.sm-dialog .sm-filters{grid-template-columns:minmax(0,1fr)}
+ .sm-dialog .ml-dialog-body{max-height:none;overflow:visible}
+ .sm-dialog .ml-results{overflow:visible}
+ .sm-dialog{overscroll-behavior:contain}
+ .sm-dialog .ml-dialog-header{position:sticky;top:0;background:#1c1d20;z-index:1;padding-bottom:8px}
+ .sm-selected .sm-use{grid-column:1/-1}
+}
+@media(max-width:700px) and (min-width:351px){.navigation:has([data-view="self-library"]){grid-template-columns:repeat(3,minmax(0,1fr))}.navigation:has([data-view="self-library"]) .nav-item{min-height:62px}}
+@media(max-width:350px){.navigation [data-view="self-library"]{grid-column:1/-1}}

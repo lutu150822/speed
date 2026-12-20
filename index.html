@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#111216">
   <title>LUTUS | Onmyoji Speed Calculator</title>
   <link rel="icon" type="image/png" href="assets/logo/lutus-logo.png">
-  <link rel="stylesheet" href="css/main.css?v=3.7.5">
+  <link rel="stylesheet" href="css/main.css?v=3.8.0">
 </head>
 <body>
   <div class="page-ginkgo-frame" aria-hidden="true"><span class="frame-top"></span><span class="frame-bottom"></span></div>
@@ -21,12 +21,13 @@
       <nav class="navigation" id="main-navigation" aria-label="Điều hướng chính">
         <button class="nav-item active" data-view="overview" aria-label="Tổng quan" title="Tổng quan"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="nav-label">Tổng quan</span></button>
         <button class="nav-item" data-view="pullpush" aria-label="Kéo / Đẩy tốc" title="Kéo / Đẩy tốc"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg><span class="nav-label">Kéo / Đẩy tốc</span></button>
-        <button class="nav-item" data-view="speed" aria-label="Tính tốc độ" title="Tính tốc độ"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0H4zm8-6 4-4"/><circle cx="12" cy="13" r="1"/></svg><span class="nav-label">Tính tốc độ</span></button>
+        <button class="nav-item" data-view="self-move" aria-label="Tính tốc tự nhảy" title="Tính tốc tự nhảy"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0H4zm8-6 4-4"/><circle cx="12" cy="13" r="1"/></svg><span class="nav-label">Tính tốc tự nhảy</span></button>
         <button class="nav-item" data-view="team" aria-label="Tính tốc đội hình" title="Tính tốc đội hình"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M3 9a2.5 2.5 0 1 0 1-4.8M21 9a2.5 2.5 0 1 1-1-4.8M2 17v-2a4 4 0 0 1 3-4M22 17v-2a4 4 0 0 0-3-4"/></svg><span class="nav-label">Tính tốc đội hình</span></button>
         <button class="nav-item" data-view="nekogawa" aria-label="Tính tốc Miêu Xuyên" title="Tính tốc Miêu Xuyên"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4l6 4h4l6-4v7a8 8 0 0 1-16 0zM9 13h.01M15 13h.01M11 16l1 1 1-1M3 15l4 1m14-1-4 1"/></svg><span class="nav-label">Tính tốc Miêu Xuyên</span></button>
         <button class="nav-item" data-view="menreiki" aria-label="Tính Tốc Diện" title="Tính Tốc Diện"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4q8 3 16 0v7c0 5-4 8-8 10-4-2-8-5-8-10zM7 10q2-2 4 0m2 0q2-2 4 0m-8 5q3 2 6 0"/></svg><span class="nav-label">Tính Tốc Diện</span></button>
         <button class="nav-item" data-view="kuzuha" aria-label="Tính Tốc Cát Diệp" title="Tính Tốc Cát Diệp"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l7 5h4l7-5-2 9-7 8-7-8zM7 13l3 1m7-1-3 1m-3 4h2"/></svg><span class="nav-label">Tính Tốc Cát Diệp</span></button>
         <button class="nav-item" data-view="move-library" aria-label="Thư viện kéo/đẩy tốc" title="Thư viện kéo/đẩy tốc"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span class="nav-label">Thư viện kéo/đẩy tốc</span></button>
+        <button class="nav-item" data-view="self-library" aria-label="Thư viện tự nhảy tốc" title="Thư viện tự nhảy tốc"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span class="nav-label">Thư viện tự nhảy tốc</span></button>
       </nav>
     </aside>
 
@@ -48,30 +49,44 @@
         <div class="section-heading"><div><h2>Công cụ phân tích</h2></div></div>
         <div class="tool-grid">
           <button class="tool-card" data-go="pullpush"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg></span><span class="tool-copy"><strong>Kéo / Đẩy tốc</strong><small>Kéo hoặc đẩy thanh hành động.</small></span><span class="card-arrow">→</span></button>
-          <button class="tool-card" data-go="speed"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0H4zm8-6 4-4"/><circle cx="12" cy="13" r="1"/></svg></span><span class="tool-copy"><strong>Tính tốc độ</strong><small>Tốc cơ bản, ngự hồn và buff.</small></span><span class="card-arrow">→</span></button>
+          <button class="tool-card" data-go="self-move"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0H4zm8-6 4-4"/><circle cx="12" cy="13" r="1"/></svg></span><span class="tool-copy"><strong>Tính tốc tự nhảy</strong><small>Ngưỡng vượt lượt khi tự kéo thanh.</small></span><span class="card-arrow">→</span></button>
           <button class="tool-card" data-go="team"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2M3 9a2.5 2.5 0 1 0 1-4.8M21 9a2.5 2.5 0 1 1-1-4.8M2 17v-2a4 4 0 0 1 3-4M22 17v-2a4 4 0 0 0-3-4"/></svg></span><span class="tool-copy"><strong>Tính tốc đội hình</strong><small>Tối ưu tốc đội hình 5 thức thần.</small></span><span class="card-arrow">→</span></button>
           <button class="tool-card" data-go="nekogawa"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4l6 4h4l6-4v7a8 8 0 0 1-16 0zM9 13h.01M15 13h.01M11 16l1 1 1-1M3 15l4 1m14-1-4 1"/></svg></span><span class="tool-copy"><strong>Tính tốc Miêu Xuyên</strong><small>Tự nhảy thanh tại mốc 70%.</small></span><span class="card-arrow">→</span></button>
           <button class="tool-card" data-go="menreiki"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4q8 3 16 0v7c0 5-4 8-8 10-4-2-8-5-8-10zM7 10q2-2 4 0m2 0q2-2 4 0m-8 5q3 2 6 0"/></svg></span><span class="tool-copy"><strong>Tính Tốc Diện</strong><small>Kohaku và SSR Diện Linh Khí</small></span><span class="card-arrow">→</span></button>
           <button class="tool-card" data-go="kuzuha"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l7 5h4l7-5-2 9-7 8-7-8zM7 13l3 1m7-1-3 1m-3 4h2"/></svg></span><span class="tool-copy"><strong>Tính Tốc Cát Diệp</strong><small>Kohaku, Cát Diệp và đồng minh</small></span><span class="card-arrow">→</span></button>
           <button class="tool-card ml-overview-card" data-go="move-library"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg></span><span class="tool-copy"><strong>Thư viện kéo/đẩy tốc</strong><small>Tra cứu thức thần, tỷ lệ và phạm vi tác động.</small></span><span class="card-arrow">→</span></button>
+          <button class="tool-card sm-overview-card" data-go="self-library"><span class="tool-icon"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg></span><span class="tool-copy"><strong>Thư viện tự nhảy tốc</strong><small>Tra cứu tỷ lệ tự kéo và điều kiện kích hoạt.</small></span><span class="card-arrow">→</span></button>
         </div>
         <details class="help-details"><summary>Về độ chính xác</summary><p class="muted">Các phép tính dựa trên mô hình tham khảo, cần đối chiếu cơ chế thực tế trong game.</p></details>
       </section>
 
-      <section class="view" id="view-speed">
-        <div class="section-heading"><div><h2>Tính tốc độ</h2></div></div>
-        <div class="panel calculator-panel">
-          <div class="panel-head"><div><h3>Thông số thức thần</h3></div><div class="panel-actions"><button type="button" class="reset-btn" id="reset-speed" aria-label="Xóa thông số và đặt lại" title="Xóa thông số và đặt lại"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.7 6.4M3 5v7h7"/></svg></button><button type="button" class="copy-btn" data-copy="speed" aria-label="Sao chép kết quả" title="Sao chép kết quả"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>Sao chép</span></button></div></div>
-          <div class="form-grid">
-            <label>Tốc độ cơ bản<input id="base-speed" placeholder="Nhập tốc" type="number" min="0" step="0.01" value="120"></label>
-            <label>Tốc độ cộng thêm từ ngự hồn<input id="flat-speed" placeholder="0" type="number" step="0.01" value="0"></label>
-            <label>Tăng tốc độ (buff %)<input id="speed-buff" placeholder="0" type="number" step="0.01" value="30"></label>
-            <label>Ghi chú hiệu ứng <input id="speed-note" type="text" placeholder="Ví dụ: buff từ kỹ năng..."></label>
+      <section class="view" id="view-self-move">
+        <div class="section-heading"><div><h2>Tính tốc tự nhảy</h2><p class="muted">Self Move Bar Calculator</p></div></div>
+        <div class="team-layout sm-layout">
+          <div class="panel">
+            <div class="panel-head"><h3>Thông số tính toán</h3><button type="button" class="reset-btn" id="reset-self" aria-label="Khôi phục mặc định" title="Khôi phục mặc định"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.7 6.4M3 5v7h7"/></svg></button></div>
+            <input type="hidden" id="self-mode-value" value="threshold">
+            <input type="hidden" id="self-effect-key" value="">
+            <div class="pp-mode sm-mode" role="group" aria-label="Chế độ tính">
+              <button type="button" class="pp-mode-btn active" data-self-mode="threshold" aria-pressed="true">Tính ngưỡng vượt tốc</button>
+              <button type="button" class="pp-mode-btn" data-self-mode="required" aria-pressed="false">Tính tốc cần đạt</button>
+            </div>
+            <div class="form-grid">
+              <label id="self-own-label">Tổng tốc độ đầu trận của thức thần<input id="self-own-speed" type="number" inputmode="decimal" min="0" step="any" value="205"></label>
+              <label id="self-enemy-label" hidden>Tốc độ cao nhất dự kiến của địch<input id="self-enemy-speed" type="number" inputmode="decimal" min="0" step="any" value="290"></label>
+              <label>Tự kéo thanh hành động (%)<input id="self-percent" type="number" inputmode="decimal" min="0" max="100" step="any" value="30"><small id="self-percent-note" class="muted">Nhập tỷ lệ thủ công (0–100%).</small></label>
+            </div>
+            <button id="self-library-open" class="ml-open-btn" type="button" aria-haspopup="dialog" aria-controls="self-library-dialog"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg><span>Thư viện tự nhảy tốc</span></button>
+            <div class="ml-selected sm-selected" id="self-selection" hidden></div>
           </div>
-          <div class="result-panel"><div><p>Tốc độ sau buff</p></div><strong id="speed-result">156</strong></div>
-          <p class="formula-note" id="speed-formula">Mô hình thử nghiệm: (120 + 0) × (1 + 30 / 100) = 156</p>
+          <div class="panel">
+            <div class="panel-head"><h3>Kết quả</h3><button type="button" class="copy-btn" data-copy="self-move" aria-label="Sao chép kết quả" title="Sao chép kết quả"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>Sao chép</span></button></div>
+            <div class="threshold-card"><span id="self-result-label">Ngưỡng tốc đối thủ phải thấp hơn</span><strong id="self-result" aria-live="polite">—</strong><small id="self-advice"></small></div>
+            <p id="self-formula" class="formula-note"></p>
+            <div id="self-status" class="pp-status" role="status"></div>
+          </div>
         </div>
-        <details class="help-details"><summary>Lưu ý</summary><p class="muted">Đây là phép tính chỉ số minh họa. Cần xác minh thứ tự cộng/trừ và quy tắc làm tròn trong game trước khi coi là công thức chính thức.</p></details>
+        <details class="help-details"><summary>Điều kiện áp dụng công thức</summary><p class="muted">Mô hình phản công đầu trận giả định tự kéo được kích hoạt tại lượt địch, không có thay đổi tốc hoặc thanh hành động khác. Chỉ so sánh các thức thần chưa hành động. Không áp dụng cho hiệu ứng đầu trận hoặc sau lượt bản thân; nhóm phản ứng theo điều kiện cần xác minh thời điểm kích hoạt. Đầy thanh không đồng nghĩa chắc chắn được ưu tiên lượt nếu có nhiều thức thần cùng đầy thanh. Đây không phải tốc độ thực tế sau buff.</p></details>
       </section>
 
       <section class="view" id="view-pullpush">
@@ -330,6 +345,16 @@
         </div>
       </section>
 
+      <section class="view" id="view-self-library">
+        <div class="section-heading"><div><h2>Thư viện tự nhảy tốc</h2><p class="muted">Self Move Bar Library</p></div></div>
+        <div class="panel ml-panel"><div class="ml-filters sm-filters">
+  <label class="ml-search-label" for="sm-page-search">Tìm thức thần<input id="sm-page-search" data-sm-search type="search" placeholder="Tên tiếng Việt hoặc tiếng Anh..." autocomplete="off"></label>
+  <div class="ml-filter-group"><span>Phẩm chất</span><div class="ml-filter-options" role="group" aria-label="Phẩm chất" data-sm-rarity><button type="button" data-value="all" aria-pressed="true">Tất cả</button><button type="button" data-value="UR" aria-pressed="false">UR</button><button type="button" data-value="SP" aria-pressed="false">SP</button><button type="button" data-value="SSR" aria-pressed="false">SSR</button><button type="button" data-value="SR" aria-pressed="false">SR</button><button type="button" data-value="R" aria-pressed="false">R</button></div></div>
+  <div class="ml-filter-group sm-trigger-filter"><span>Cơ chế</span><div class="ml-filter-options" role="group" aria-label="Cơ chế" data-sm-trigger><button type="button" data-value="all" aria-pressed="true">Tất cả</button><button type="button" data-value="enemy_turn_end" aria-pressed="false">Sau lượt địch</button><button type="button" data-value="reaction" aria-pressed="false">Phản ứng theo điều kiện</button><button type="button" data-value="battle_start" aria-pressed="false">Đầu trận</button><button type="button" data-value="own_turn" aria-pressed="false">Sau lượt bản thân</button></div></div>
+</div>
+<p class="ml-count" data-sm-count aria-live="polite"></p><div class="ml-results" data-sm-results></div></div>
+      </section>
+
       <div id="app-feedback" role="status" aria-live="polite" class="app-feedback" hidden></div>
       <footer class="page-footer">
         <nav class="footer-social" aria-label="Liên hệ và theo dõi LUTUS">
@@ -361,6 +386,17 @@
         </div>
         <p class="ml-count" data-ml-count aria-live="polite"></p>
         <div class="ml-results" data-ml-results></div>
+    </div>
+  </dialog>
+  <dialog id="self-library-dialog" class="ml-dialog sm-dialog" aria-labelledby="self-library-title">
+    <div class="ml-dialog-body">
+      <header class="ml-dialog-header"><div><h2 id="self-library-title">Thư viện tự nhảy tốc</h2><p>Chọn hiệu ứng để tự điền tỷ lệ.</p></div><button id="self-library-close" type="button" class="ml-close" aria-label="Đóng thư viện">×</button></header>
+      <div class="ml-filters sm-filters">
+  <label class="ml-search-label" for="sm-popup-search">Tìm thức thần<input id="sm-popup-search" data-sm-search type="search" placeholder="Tên tiếng Việt hoặc tiếng Anh..." autocomplete="off"></label>
+  <div class="ml-filter-group"><span>Phẩm chất</span><div class="ml-filter-options" role="group" aria-label="Phẩm chất" data-sm-rarity><button type="button" data-value="all" aria-pressed="true">Tất cả</button><button type="button" data-value="UR" aria-pressed="false">UR</button><button type="button" data-value="SP" aria-pressed="false">SP</button><button type="button" data-value="SSR" aria-pressed="false">SSR</button><button type="button" data-value="SR" aria-pressed="false">SR</button><button type="button" data-value="R" aria-pressed="false">R</button></div></div>
+  <div class="ml-filter-group sm-trigger-filter"><span>Cơ chế</span><div class="ml-filter-options" role="group" aria-label="Cơ chế" data-sm-trigger><button type="button" data-value="all" aria-pressed="false">Tất cả</button><button type="button" data-value="enemy_turn_end" aria-pressed="true">Sau lượt địch</button><button type="button" data-value="reaction" aria-pressed="false">Phản ứng theo điều kiện</button><button type="button" data-value="battle_start" aria-pressed="false">Đầu trận</button><button type="button" data-value="own_turn" aria-pressed="false">Sau lượt bản thân</button></div></div>
+</div>
+<p class="ml-count" data-sm-count aria-live="polite"></p><div class="ml-results" data-sm-results></div>
     </div>
   </dialog>
   <dialog id="support-dialog" class="support-dialog" aria-labelledby="support-title" aria-describedby="support-description">
