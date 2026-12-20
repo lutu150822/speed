@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { calculateNekogawa as calc } from "../js/engines/nekogawa-engine.js";
+const example=calc("279.65");
+assert.deepEqual(example,{valid:true,reference:"279.65",threshold:"195.755",maxOneDecimal:"195.7",maxTwoDecimals:"195.75",recommended:{low:"195",high:"195.6"}});
+assert.deepEqual(calc("279,65"),example);
+assert.equal(calc("280").threshold,"196");
+assert.equal(calc("280").maxOneDecimal,"195.9");
+assert.equal(calc("280").maxTwoDecimals,"195.99");
+assert.equal(calc("260").threshold,"182");
+assert.equal(calc("259").maxTwoDecimals,"181.29");
+assert.equal(calc(".01").maxTwoDecimals,null);
+assert.equal(calc("0.0001").recommended,null);
+assert.equal(calc("279.65001").threshold,"195.755007");
+assert.equal(calc("100.00").threshold,"70");
+for(const invalid of ["", "0","-50","abc","1,2.3","Infinity",null])assert.equal(calc(invalid).valid,false);
+console.log("18 kiểm thử Miêu Xuyên đạt");

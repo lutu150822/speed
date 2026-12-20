@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import {calculateKuzuha as calc} from "../js/engines/kuzuha-engine.js";
+const r=calc(260,276);
+assert.equal(r.valid,true);
+assert.equal(r.display.kohaku,"320,000");
+assert.equal(r.display.kuzuha,"351,000");
+assert.equal(r.display.max,"284,354");
+assert.equal(r.display.min,"170,613");
+assert.equal(r.display.recommended,"170,7");
+assert.equal(r.display.advantage,"8,354");
+assert.equal(r.display.enmaDifference,"0,354");
+assert.equal(r.compareEnma,1);
+assert.deepEqual(calc("260,0","276,00"),r);
+// H=300, C=280 yields Vmax=284 exactly. Strictly higher/lower tested.
+assert.equal(calc(240,280).compareEnma,0);
+assert.equal(calc(240,"280.000000001").compareEnma,1);
+assert.equal(calc(240,"279.999999999").compareEnma,-1);
+assert.equal(calc(240,280).display.min,"170,400");
+assert.equal(calc(240,280).display.recommended,"170,5");
+assert.equal(calc(260,320).reason,"opener");
+assert.equal(calc(260,321).reason,"opener");
+for(const invalid of ["",0,-1,"x","1,2.3",null])assert.equal(calc(invalid,276).valid,false);
+console.log("23 kiểm thử công thức Cát Diệp đạt");
